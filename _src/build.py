@@ -9,7 +9,7 @@ from pathlib import Path
 
 SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
-VERSION = "v3"
+VERSION = "v4"
 BUILT = "2026-11-27"
 data = json.loads((SRC / "data.json").read_text(encoding="utf-8"))
 frames = json.loads((SRC / "frames.json").read_text(encoding="utf-8"))
@@ -174,11 +174,6 @@ for c in data["chars"]:
             if s["v"] is None or V in s["v"]:
                 k += variant_pick(s["items"], V)
         items = chain(b, k)
-        for it in items:
-            if it.get("ch") or it in k:
-                st = kombo_steps(it, b)
-                if st:
-                    it["steps"] = st
         groups = [{"h": "BASIC ATTACKS & KOMBOS", "items": items}]
         sp = next((s for s in secs if s["k"] == "special" and s["v"] == V), None)
         if not sp:
