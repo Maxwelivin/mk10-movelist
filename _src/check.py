@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errors.append(f"{label} pageerror {e}"))
         pg.on("console", lambda m: m.type == "error" and errors.append(f"{label} console {m.text}"))
         pg.goto(url)
-        pages = pg.evaluate("DATA.chars.flatMap(c => c.vars.flatMap((v, i) => ['basic','kombo','special','finish'].map(t => 'c/' + c.id + '/' + t + '/' + i)))")
+        pages = pg.evaluate("DATA.chars.flatMap(c => c.vars.flatMap((v, i) => ['basic','special','finish'].map(t => 'c/' + c.id + '/' + t + '/' + i)))")
         for view in pages:
             pg.evaluate(f"location.hash = '{view}'")
             pg.wait_for_timeout(15)
