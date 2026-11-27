@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MK10招式表">
+<meta name="theme-color" content="#04102a">
+<title>MK10 招式表（PS4）</title>
+<style>
+:root{
+  --bg:#121419;--card:#1c1f27;--card2:#232733;--line:#2e3341;--text:#e9e9ee;--dim:#9aa0ae;
+  --accent:#e0483e;--gold:#e8b85a;
+  --tri:#3fcf9f;--cir:#ff6170;--crs:#7ea8ff;--sqr:#f28fd3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:#0d0f13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.logo{font-weight:800;font-size:18px;letter-spacing:.5px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:6px}
+nav a{padding:5px 12px;border-radius:999px;text-decoration:none;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{flex:1 1 200px;min-width:0}
+.search input{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+.opts{display:flex;gap:10px;font-size:13px;color:var(--dim)}
+.opts label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:6px 0 2px}
+h2{font-size:18px;margin:22px 0 8px;border-left:4px solid var(--accent);padding-left:8px}
+.sub{color:var(--dim);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;color:var(--text);text-decoration:none}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.cc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:border-color .15s}
+.cc:hover{border-color:var(--accent)}
+.cc .nm{font-weight:700;font-size:16px}
+.cc .tt{color:var(--dim);font-size:12px;line-height:1.35;margin-top:2px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--dim);margin-top:6px}
+.tag.kp1{color:#8fd0ff;border-color:#2b4d66}.tag.kp2{color:#ffb38a;border-color:#6a3d25}
+.back{display:inline-block;margin-bottom:6px;color:var(--dim);text-decoration:none;font-size:14px}
+.jump{position:sticky;top:var(--hdr,56px);z-index:5;background:var(--bg);padding:6px 0;margin:8px 0 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.jump a{flex:none;font-size:13px;padding:3px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+details.sec>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;background:var(--card2)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"▾";color:var(--dim);transition:transform .15s}
+details.sec:not([open])>summary::after{transform:rotate(-90deg)}
+summary .cnt{font-weight:400;color:var(--dim);font-size:12px;margin-left:8px}
+.snote{padding:8px 14px 0;color:var(--dim);font-size:13px}
+.rows{padding:4px 0}
+.row{display:grid;grid-template-columns:minmax(140px,38%) 1fr;gap:4px 14px;padding:7px 14px;border-top:1px solid #262a35;align-items:start}
+.row:first-child{border-top:0}
+.row.subr{padding-left:30px;background:#191c23}
+.row.subr .mn::before{content:"↳ ";color:var(--dim)}
+.row.hd{grid-template-columns:1fr;font-weight:700;color:var(--gold);background:#1a1d24}
+.row.bh{grid-template-columns:1fr}
+.mn{font-weight:600;word-break:break-word}
+.mn .zh{display:block;font-weight:400;color:var(--gold);font-size:13px}
+.inp{display:flex;flex-wrap:wrap;align-items:center;gap:3px 2px;word-break:break-word}
+.inp .t{color:var(--dim);font-size:13px;margin:0 2px}
+.k{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border-radius:7px;font-weight:800;font-size:16px;background:#2a2f3c;border:1px solid #3a4050;line-height:1}
+.k.d{color:#fff;font-size:17px;background:#262a35}
+.k.sq{color:var(--sqr)}.k.tr{color:var(--tri)}.k.cr{color:var(--crs)}.k.ci{color:var(--cir)}
+.k svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.warn .k svg{width:14px;height:14px}
+.inp .t.p{margin:0;font-size:14px}
+.inp .lk{color:var(--gold);font-weight:800;margin:0 6px;font-size:15px}
+.k.sh{font-size:12px;min-width:30px;border-radius:999px;color:#ddd;background:#343a49}
+.rng{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#3a2a17;color:var(--gold);margin-left:6px;border:1px solid #5b4321}
+.warn{grid-column:1/-1;font-size:12.5px;color:#ffcf7a;background:#3a2c12;border:1px solid #6b5220;border-radius:8px;padding:4px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:3px}
+.warn .k{height:22px;min-width:22px;font-size:14px}
+table.ct{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 4px}
+table.ct td,table.ct th{padding:8px 12px;border-top:1px solid #262a35;text-align:left;vertical-align:top}
+table.ct th{background:var(--card2);font-size:13px;color:var(--dim);font-weight:600}
+table.ct td:first-child{white-space:nowrap;width:1%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.box p{margin:6px 0}
+.res-c{font-size:12px;color:var(--accent);font-weight:700}
+footer{max-width:1100px;margin:30px auto 40px;padding:0 14px;color:var(--dim);font-size:12.5px}
+.empty{color:var(--dim);padding:20px 0}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:3px}
+  .row.subr{padding-left:22px}
+  .opts{width:100%;justify-content:flex-end}
+  .logo{font-size:16px}
+  nav a{padding:4px 10px}
+  .cc{padding:9px 10px}.cc .nm{font-size:15px}
+  .opts{gap:8px;flex-wrap:wrap}
+}
+.guide{margin:10px 14px 6px;padding:10px 12px;border:1px solid #5b4321;background:#231d12;border-radius:10px;font-size:14px}
+.guide .gt{font-weight:800;color:var(--gold);margin-bottom:6px}
+.guide p{margin:6px 0}.guide .dim,.dim{color:var(--dim);font-size:12.5px}
+.gsym{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gsym>div{background:#1c1f27;border:1px solid var(--line);border-radius:8px;padding:6px 8px;line-height:1.5}
+.gsym .big{display:inline-block;min-width:22px;font-size:22px;font-weight:900;color:var(--gold);margin-right:6px}
+.gsym small{color:var(--dim);display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}
+.gsym .k{height:22px;min-width:22px;font-size:14px}.gsym .k svg{width:14px;height:14px}
+.bd{grid-column:1/-1;margin-top:2px}
+.bd>summary{cursor:pointer;list-style:none;display:inline-block;font-size:13px;color:#9fd3ff;padding:3px 10px;border:1px solid #2c527a;border-radius:999px;background:#18273a}
+.bd>summary::-webkit-details-marker{display:none}
+.bd[open]>summary{background:#2c527a;color:#fff}
+.steps{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:#191c23;border:1px solid #2a2f3b;border-radius:10px;padding:8px 10px}
+.sn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.sb{flex:1;min-width:0}
+.sk{display:flex;flex-wrap:wrap;align-items:center;gap:3px 2px}
+.sk .t{color:var(--dim);font-size:13px;margin:0 2px}.sk .t.p{margin:0}
+.sm{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sm .k{height:20px;min-width:20px;font-size:13px}
+.skind{font-size:11.5px;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:var(--gold);border:1px solid #5b4321}
+.stip{margin-top:3px;font-size:12.5px;color:#cfd6e4;line-height:1.9}
+.stip .t{margin:0 1px}
+.stip .k{height:20px;min-width:20px;font-size:12px;vertical-align:middle}
+@media (max-width:640px){.gsym{grid-template-columns:1fr}}
+.fdl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fdl span{font-size:11.5px;padding:1px 7px;border-radius:6px;background:#262a35;color:var(--dim);border:1px solid #333948;line-height:1.6}
+.fdl .ty{font-weight:700;color:#fff}
+.ty.hi{background:#1d3550;border-color:#2c527a}.ty.mi{background:#4a3d14;border-color:#74601f}.ty.lo{background:#4d1f24;border-color:#7a2f37}
+.ty.oh{background:#3c2452;border-color:#5f3a80}.ty.th{background:#24443a;border-color:#356657}.ty.ub{background:#555;border-color:#777}
+.fdl .pos{color:#7fe0a8}.fdl .mid{color:#e8c66a}.fdl .neg{color:#ff8a8a}
+.fdl .cx{color:#9fd3ff;border-color:#2c527a}
+
+/* ===== v7 theme: 90s fighting-game fan site (inspired by classic table-layout sites; original artwork only) ===== */
+:root{
+  --bg:#000;--card:#000;--card2:#07070c;--line:#2a2f40;--text:#ececf2;--dim:#b4b8cc;
+  --accent:#d8140f;--gold:#ffcf6a;--red:#ff2a1f;--redd:#7a0d0a;--green:#2fe32f;
+  --pixel:"Press Start 2P","Courier New",monospace;
+  --sc:Calibri,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+html{background:#000}
+body{background:linear-gradient(#000510 0,#00133d 45%,#0033a0 100%) fixed;color:var(--text)}
+.page{max-width:820px;margin:10px auto 24px;border:3px solid #15161c;box-shadow:0 0 0 1px #000,0 0 30px #000c;
+  background-color:#041030;
+  background-image:linear-gradient(rgba(70,120,220,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(70,120,220,.22) 1px,transparent 1px);
+  background-size:12px 12px}
+header{position:static;background:none;backdrop-filter:none;border:0;box-shadow:none;overflow:visible;padding:12px 12px 0}
+header::after{display:none}
+.banner{display:block;border:2px solid #2a4f9a;box-shadow:0 0 0 2px #000,0 0 12px #2a6cff55;line-height:0}
+.banner svg{width:100%;height:auto;display:block}
+.bar{max-width:none;padding:10px 0 0;gap:8px 10px}
+header nav{gap:8px;flex-wrap:wrap}
+header nav a{font-family:var(--pixel);font-size:10.5px;letter-spacing:1px;color:var(--red);background:#000;border:2px solid #c8140f;border-radius:0;
+  padding:8px 10px;box-shadow:inset 0 0 0 1px #000,0 0 6px #ff1a1a33;text-decoration:none}
+header nav a:hover{color:#fff}
+header nav a.on{background:#c8140f;color:#fff;border-color:#ff3b2f;box-shadow:0 0 10px #ff2a1f88}
+.search input{background:#000;border:2px solid var(--redd);border-radius:0;color:#fff}
+.search input:focus{outline:none;border-color:var(--red)}
+.opts{color:#cfd3e6}.opts input{accent-color:#c8140f}
+.status{margin:10px 0 0;padding:7px 10px;background:#000;border:3px solid #3a0606;box-shadow:inset 0 0 0 1px var(--redd);
+  font-variant:small-caps;font-weight:800;color:var(--red);letter-spacing:1px;font-family:var(--sc);font-size:15px;text-align:center}
+.status b{color:var(--green);font-variant:normal}.status span{color:#fff;font-variant:normal;font-weight:700}
+main{max-width:none;padding:12px}
+footer{max-width:none;margin:0;padding:12px;border-top:3px solid #3a0606;background:#000c;color:var(--dim)}
+a{color:#fff}
+h1{font-family:var(--sc);font-variant:small-caps;font-size:26px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 #8a0000;margin:4px 0}
+h2{font-family:var(--sc);font-variant:small-caps;border:0;padding:4px 0 4px 12px;color:var(--red);letter-spacing:1px;
+  border-left:6px solid var(--red);background:linear-gradient(90deg,#000,transparent);text-shadow:0 0 6px #ff000055}
+.sub{color:var(--dim)}
+.back{color:#fff;font-variant:small-caps;font-weight:700;text-decoration:underline}
+/* panels */
+details.sec,table.ct,.box{background:#000;border:3px solid #3a0606;border-radius:0;box-shadow:inset 0 0 0 1px var(--redd),0 2px 0 #000}
+details.sec>summary{background:#000;border-bottom:2px solid #2a0505;padding:10px 12px;justify-content:flex-start;gap:10px}
+details.sec:not([open])>summary{border-bottom:0}
+details.sec>summary::after{color:var(--red);margin-left:auto}
+summary .lbl{font-family:var(--pixel);font-size:11px;line-height:1.5;color:var(--red);border:2px solid #c8140f;padding:6px 8px;letter-spacing:1px;text-shadow:0 0 4px #ff000066;font-weight:400}
+summary .cnt{color:var(--dim)}
+.row{border-top:1px solid #1b1d27}.row.subr{background:#05060a}.row.hd{background:#0a0a12;color:var(--gold)}
+.mn{color:#fff}.mn .zh{color:var(--gold)}
+table.ct th{background:#0a0a10;color:var(--red);font-variant:small-caps;letter-spacing:1px}
+table.ct td,table.ct th{border-top:1px solid #1d1f2a}
+.k{background:#141722;border:1px solid #3a3f55;box-shadow:inset 0 1px 0 #ffffff14}
+.k.d{background:#10131c;color:#fff}.k.sh{background:#232838;color:#e8e8f0;border-color:#4a5270}
+.rng{background:#1a0505;border-color:var(--redd);color:var(--gold)}
+.jump{background:linear-gradient(#041030 85%,transparent);top:0}
+.jump{flex-wrap:nowrap}
+.jump a{background:#000;border:2px solid var(--redd);border-radius:0;color:#fff;font:700 12.5px/1.6 var(--sc);letter-spacing:.5px}
+.jump a:hover{border-color:var(--red)}
+.chip{font-family:var(--pixel);font-size:9.5px;border-radius:0;border:2px solid #c8140f;background:#000;color:var(--red);padding:7px 9px;letter-spacing:1px}
+.chip.on{background:#c8140f;color:#fff}
+.tag{border-radius:0;background:#000;border-color:#3a3f55;color:#cfd3e6}
+.guide{background:#000;border:2px solid #c8140f;border-radius:0}
+.guide .gt{font-family:var(--pixel);font-size:11px;color:var(--red)}
+.gsym>div{background:#07070c;border-color:#2a2f40;border-radius:0}
+.gsym .big{color:var(--red)}
+.bd>summary{color:#fff;border:2px solid var(--redd);border-radius:0;background:#000;font-weight:700}
+.bd[open]>summary{background:#c8140f;color:#fff;border-color:#ff3b2f}
+.steps li{background:#05060a;border:1px solid #2a0606;border-radius:0}
+.sn{background:#c8140f;border:1px solid #ff6a5f;box-shadow:none;border-radius:0}
+.skind{background:#1a0505;border-color:var(--redd);color:#ffb3a8;border-radius:0}
+.fdl span{background:#0d0f16;border-color:#2b2f40}
+.res-c{color:#ff6a5f}
+.warn{border-radius:0}
+/* home hero (controller side panels) */
+.hero{display:grid;grid-template-columns:170px 1fr 170px;gap:0;border:3px solid #3a0606;box-shadow:inset 0 0 0 1px var(--redd);margin-bottom:12px;background:#000}
+.pad{position:relative;min-height:210px;padding:14px 12px;color:#fff;
+  background:#0b2f6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .1 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 30px #000a}
+.pad .art{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.pad .art svg{width:100%;height:100%}
+.pad h4{position:relative;margin:0 0 8px;font-variant:small-caps;font-size:14px;letter-spacing:1px;font-family:var(--sc)}
+.pad ul{position:relative;margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.75}
+.pad li::marker{color:var(--red)}
+.pad a{color:#fff;text-decoration:underline}
+.hero .mid{padding:16px 16px;border-left:3px solid #2a0505;border-right:3px solid #2a0505;text-align:center;font-size:14px;line-height:1.7;color:#d9dbe6}
+.hero .mid b.r{color:var(--red);font-family:var(--pixel);font-size:12px;font-weight:400}
+.hero .mid .quick{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.hero .mid .quick a{font-variant:small-caps;font-weight:800;font-size:16px;color:#fff}
+/* A–Z index + small-caps list */
+.azbar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:10px;background:#000;border:3px solid #3a0606;box-shadow:inset 0 0 0 1px var(--redd);margin:10px 0}
+.azbar button{background:none;border:0;padding:2px 1px;font:900 19px/1.2 var(--sc);color:#fff;text-decoration:underline;cursor:pointer}
+.azbar button:disabled{color:#3d4258;text-decoration:none;cursor:default}
+.azbar button:not(:disabled):hover{color:var(--red)}
+.alist{padding:6px 0 0 clamp(8px,8vw,70px)}
+.alist .grp{margin:0 0 18px;scroll-margin-top:12px}
+.alist .lt{font-family:var(--pixel);font-size:12px;color:var(--red);margin:0 0 6px}
+.alist a{text-decoration:none;display:block;width:max-content;max-width:100%;font:800 20px/1.45 var(--sc);font-variant:small-caps;color:#fff;letter-spacing:.3px;text-shadow:1px 1px 0 #000}
+.alist a .nm{text-decoration:underline}
+.alist a:hover{color:var(--red)}
+.alist a small{font-family:var(--pixel);font-size:8px;margin-left:8px;vertical-align:3px;padding:2px 4px;border:1px solid}
+.alist a small.kp1{color:#7fb6ff;border-color:#2c5aa0}.alist a small.kp2{color:#ff9a5f;border-color:#9a3d18}
+.alist a .tt{display:inline;font:400 12.5px var(--sc);font-variant:normal;color:var(--dim);margin-left:8px;text-shadow:none}
+@media (max-width:700px){
+  .page{margin:0;border-left:0;border-right:0}
+  header{padding:8px 8px 0}
+  main{padding:10px 8px}
+  .hero{grid-template-columns:1fr 1fr}
+  .hero .mid{grid-column:1/-1;order:-1;border:0;border-bottom:3px solid #2a0505}
+  .pad{min-height:150px}
+  header nav a{font-size:9.5px;padding:7px 8px}
+  .pad .art{opacity:.35}
+  .alist a{font-size:18px}
+  .alist a .tt{display:block;margin:0 0 4px}
+  h1{font-size:22px}
+}
+@media (max-width:360px){header nav a{font-size:8.5px;padding:6px 6px}}
+
+/* ===== v8: toned-down reds (no glow) + in-game style tabs ===== */
+:root{--red:#c46a5e;--redd:#4a1f1f;--accent:#9a4a42;--green:#7cc47f;--text:#e2e2e8;--dim:#aab0c2}
+body{color:var(--text)}
+details.sec,table.ct,.box,.status,.azbar,.hero{background:#0d0e14;border:1px solid #3a2226;box-shadow:none}
+header nav a{color:var(--red);border:2px solid #6a2e2a;background:#0d0e14;box-shadow:none}
+header nav a:hover{color:#f0e2df}
+header nav a.on{background:#24171a;color:#f0e2df;border-color:#c46a5e;box-shadow:none}
+.search input{border:1px solid #3a2226;background:#0d0e14}
+.status{color:var(--red)}.status b{color:var(--green)}
+h1{color:#ececf0;text-shadow:2px 2px 0 #3a1c1c}
+h2{color:#d4877c;border-left-color:#9a4a42;text-shadow:none}
+.alist .lt{font:900 15px var(--sc);color:#d4877c}
+.alist a small{font:700 10px var(--sc)}
+.chip{font:800 13px var(--sc);letter-spacing:.5px;border:1px solid #6a2e2a;color:#e0c9c5;background:#0d0e14}
+.chip.on{background:#2a1a1d;border-color:#c46a5e;color:#fff}
+.hero .mid b.r{font:900 15px var(--sc);color:#d4877c}
+.hero .mid,.hero .pad{border-color:#1d1418}
+.guide{border:1px solid #6a2e2a;background:#0d0e14}
+.guide .gt{font:800 15px var(--sc);color:#d4877c}
+.gsym .big{color:#d4877c}
+.bd>summary{border:1px solid #4a2a2a;background:#0d0e14}
+.bd[open]>summary{background:#2a1a1d;border-color:#c46a5e;color:#fff}
+.sn{background:#7a3a35;border:1px solid #c46a5e}
+.skind{background:#1a1216;border-color:#4a2a2a;color:#e0b3aa}
+.res-c{color:#d4877c}
+footer{border-top:1px solid #3a2226}
+/* tabs like the in-game move list (L1 / R1) */
+.tabs{display:flex;align-items:stretch;margin:12px 0 0;background:#0d0e14;border:1px solid #3a2226;border-bottom:0;overflow-x:auto;position:sticky;top:0;z-index:5;scrollbar-width:none}
+.tabs a{text-decoration:none}
+.tabs a.tb{flex:1 1 auto;padding:11px 12px;text-align:center;font:800 14px/1.3 var(--sc);letter-spacing:1px;color:#b8bccb;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a.tb.on{background:#1d1a22;color:#fff;border-bottom-color:#c46a5e}
+.tabs a.lr{flex:none;align-self:center;margin:0 6px;padding:2px 6px;font:800 11px var(--sc);color:#d4877c;border:1px solid #6a2e2a;border-radius:3px}
+.mlist{background:#0d0e14;border:1px solid #3a2226;padding:0 0 6px}
+.gbar{display:block;background:#232634;color:#d7dae6;font:800 13px/1.2 var(--sc);font-variant:small-caps;letter-spacing:1.5px;padding:8px 12px;margin:8px 0 0}
+.mlist>.rows:first-child,.mlist>.gbar:first-child{margin-top:0}
+.gfold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gfold>summary::-webkit-details-marker{display:none}
+.gfold summary .cnt{font-weight:400;font-variant:normal;color:var(--dim);letter-spacing:0;font-size:12px}
+.row.ch{position:relative;padding-left:34px}
+.row.ch::before{content:"";position:absolute;left:18px;top:-1px;height:calc(50% + 1px);width:10px;border-left:1px solid #6a6f85;border-bottom:1px solid #6a6f85}
+.kc{display:block;margin:12px 0 0;padding:10px 12px;background:#0d0e14;border:1px solid #6a2e2a;color:#e6d6d2;text-decoration:none;font:800 15px var(--sc);letter-spacing:1px}
+.kc span{display:block;font-weight:400;font-size:12.5px;color:var(--dim);letter-spacing:0;margin-top:2px}
+.kc:hover{border-color:#c46a5e}
+.kpick{padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border-bottom:1px solid #1d1f2a}
+.kpick select{background:#141722;color:#fff;border:1px solid #4a2a2a;padding:5px 8px;font-size:15px}
+.kref{padding:8px 12px}
+@media (max-width:700px){
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .tabs a.tb{flex:1 1 44%;font-size:12.5px;padding:10px 6px;letter-spacing:.5px;border-right:1px solid #1d1f2a;border-top:1px solid #1d1f2a}
+  .tabs a.lr{display:none}
+  .row.ch{padding-left:28px}.row.ch::before{left:13px}
+}
+
+/* ===== v9: device-only images ===== */
+.chead{display:flex;align-items:flex-end;gap:12px}
+.ctext{flex:1;min-width:0}
+.cimg{flex:none;width:200px;height:210px;display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(ellipse at 50% 80%,#2a3c70 0,transparent 70%);border-bottom:1px solid #3a2226}
+.cimg img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px #000)}
+.ownimg{display:inline-block;margin-top:8px;font:700 12.5px var(--sc);color:var(--dim);border:1px dashed #4a4f66;padding:3px 10px;cursor:pointer}
+.ownimg:hover{color:#fff;border-color:#c46a5e}
+.alist a .th{width:34px;height:34px;object-fit:cover;object-position:top;vertical-align:-9px;margin-right:8px;border:1px solid #3a2226;background:#0d0e14}
+.kth{width:40px;height:40px;object-fit:cover;object-position:top;border:1px solid #3a2226}
+.imgbtns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.ibtn{display:inline-block;font:800 14px var(--sc);letter-spacing:.5px;color:#f0e2df;background:#24171a;border:2px solid #c46a5e;padding:9px 14px;cursor:pointer}
+.ibtn.dim2{border-color:#4a2a2a;background:#0d0e14;color:#cfc3c1}
+.ibtn:disabled{opacity:.4;cursor:default}
+.warnline{color:#ffcf7a}
+.okmsg{color:#7cc47f;font-weight:700}
+@media (max-width:700px){.cimg{width:120px;height:150px}.alist a .th{width:30px;height:30px}
+  header nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
+  header nav a{font-size:8px;letter-spacing:0;padding:9px 2px;text-align:center}}
+/* ===== MK10: variations ===== */
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}
+.vbar .dim{font:800 12px var(--sc);letter-spacing:1.5px;margin-right:4px}
+.vbar a.vb{text-decoration:none;font:800 14px var(--sc);color:#e0c9c5;border:1px solid #6a2e2a;background:#0d0e14;padding:7px 12px;letter-spacing:.5px}
+.vbar a.vb.on{background:#2a1a1d;border-color:#c46a5e;color:#fff}
+.vdesc{color:var(--dim);font-size:13px;margin:0 0 4px}
+.row.off{opacity:.45}
+.vx,.dn{display:inline-block;font:700 11px var(--sc);padding:1px 7px;border:1px solid #6a2e2a;color:#d4877c;margin-left:6px;background:#1a1216}
+.dn{border-color:#2c527a;color:#9fd3ff;background:#18273a}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="banner" href="#" aria-label="MK10 招式表首頁"><svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MK10 Move List PS4">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00113f"/><stop offset=".45" stop-color="#0b4fd6"/><stop offset=".6" stop-color="#2f78ff"/><stop offset="1" stop-color="#00113f"/>
+    </linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#bcd6ff" opacity=".28"/></pattern>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#b9d4ff"/><stop offset=".5" stop-color="#1c4fbf"/><stop offset=".62" stop-color="#5e93ff"/><stop offset="1" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="780" height="190" fill="url(#bg)"/>
+  <rect width="780" height="190" fill="url(#dots)"/>
+  <polygon points="300,0 360,0 250,190 190,190" fill="url(#ray)"/>
+  <polygon points="420,0 445,0 345,190 320,190" fill="url(#ray)"/>
+  <polygon points="520,0 610,0 470,190 380,190" fill="url(#ray)" opacity=".6"/>
+  <!-- lightning slash -->
+  <polygon points="372,8 420,8 382,88 430,88 318,186 352,104 300,104" fill="#fff" opacity=".92"/>
+  <polygon points="372,8 420,8 382,88 430,88 318,186 352,104 300,104" fill="none" stroke="#0a2a7a" stroke-width="3"/>
+  <!-- MK1 chrome title -->
+  <g transform="translate(34 138) skewX(-12)">
+    <text font-family="Impact,'Arial Black','Franklin Gothic Heavy',sans-serif" font-size="112" font-weight="900" letter-spacing="1"
+      fill="none" stroke="#7a3a35" stroke-width="12" stroke-linejoin="round">MK10</text>
+    <text font-family="Impact,'Arial Black','Franklin Gothic Heavy',sans-serif" font-size="112" font-weight="900" letter-spacing="1"
+      fill="url(#chrome)" stroke="#000d33" stroke-width="4" stroke-linejoin="round">MK10</text>
+  </g>
+  <!-- right block -->
+  <g font-family="'Press Start 2P','Courier New',monospace">
+    <text x="470" y="72" font-size="30" fill="#d4776b" stroke="#000" stroke-width="5" paint-order="stroke">MOVE</text>
+    <text x="470" y="114" font-size="30" fill="#d4776b" stroke="#000" stroke-width="5" paint-order="stroke">LIST</text>
+    <text x="472" y="142" font-size="11" fill="#fff" stroke="#00113f" stroke-width="3" paint-order="stroke">PS4 EDITION · 33 FIGHTERS</text>
+  </g>
+  <text x="470" y="172" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-style="italic" font-weight="700" font-size="15"
+    fill="#fff" stroke="#001a5c" stroke-width="3" paint-order="stroke">Every kombo. Every fatality!</text>
+  <!-- PS face buttons -->
+  <g transform="translate(690 48)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="40" cx="22" cy="40" fill="#000c" stroke="#2a4f9a" stroke-width="2"/>
+    <path d="M22 9 30 22H14Z" stroke="#3fcf9f"/>
+    <circle cx="44" cy="40" r="7" stroke="#ff6170"/>
+    <path d="M16 54 28 66M28 54 16 66" stroke="#7ea8ff"/>
+    <rect x="-6" y="33" width="13" height="13" stroke="#f28fd3"/>
+  </g>
+</svg></a>
+  <div class="bar">
+    <nav>
+      <a href="#controls" data-v="controls">CONTROLS</a>
+      <a href="#" data-v="list">FIGHTERS</a>
+      <a href="#images" data-v="images">IMAGES</a>
+    </nav>
+    <div class="search"><input id="q" type="search" placeholder="搜尋角色或招式名稱" autocomplete="off"></div>
+    <div class="opts">
+      <label title="角色在右邊、面向左時，把 ← → 對調顯示"><input type="checkbox" id="mirror">面向左</label>
+      <label title="把 Enhance、Hold 等說明翻成中文"><input type="checkbox" id="zhnote" checked>說明中文</label>
+      <label title="顯示發生幀、被擋後有利/不利、傷害"><input type="checkbox" id="fdon" checked>幀數</label>
+    </div>
+  </div>
+  <div class="status">Database Updated: <b id="upd"></b> <span id="ver"></span></div>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st = {mirror: localStorage.mk10mirror === "1", zh: localStorage.mk10zh !== "0", fd: localStorage.mk10fd !== "0", pack: "all"};
+$("#mirror").checked = st.mirror; $("#zhnote").checked = st.zh; $("#fdon").checked = st.fd;
+
+const SV = b => `<svg viewBox="0 0 20 20" aria-hidden="true">${b}</svg>`;
+const BTN = {
+  FP:[SV('<rect x="4" y="4" width="12" height="12" rx="1"/>'),"sq"],
+  BP:[SV('<path d="M10 3.2 17.4 16H2.6Z"/>'),"tr"],
+  FK:[SV('<path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/>'),"cr"],
+  BK:[SV('<circle cx="10" cy="10" r="6.3"/>'),"ci"],
+  TH:["L1","sh"],SI:["R1","sh"],FS:["L2","sh"],BL:["R2","sh"]};
+const DIR = {F:"→",B:"←",D:"↓",U:"↑",UF:"↗",UB:"↖",DF:"↘",DB:"↙"};
+const MIR = {F:"B",B:"F",UF:"UB",UB:"UF",DF:"DB",DB:"DF"};
+const BTN_NAME = {FP:"前拳",BP:"後拳",FK:"前踢",BK:"後踢",TH:"投技",SI:"場景互動",FS:"Flip Stance",BL:"防禦／強化"};
+const TR = [
+  [/Also [Ii]n Air/g,"空中也可"],[/\bIn Air\b/g,"空中"],[/\(Air\)/g,"（空中）"],
+  [/Can Be Enhanced/g,"可強化"],[/Can Be Delayed/g,"可延遲"],[/\bEnhanced\b/g,"強化版"],[/\bEnhance\b/g,"強化"],
+  [/Final hit must (?:come|be) from /gi,"最後一擊須為 "],[/Only (?:Available )?in (.+?) Variations?/gi,"僅 $1 變體"],[/Available in all Variations/gi,"所有變體都可用"],[/Opponent must have less than (\d+)% health/gi,"對手血量須低於 $1%"],[/Player must use (\d+) stage interactions(?: during the match)?/gi,"須使用場景互動 $1 次"],[/Player must be Full Screen Distance away from the opponent/gi,"須與對手相隔全畫面距離"],[/must have over (\d+)% health remaining/gi,"血量須超過 $1%"],[/ Basic Attack\b/g," 普通技"],
+  [/Press Any Basic Attack Button Rapidly/g,"連打任一攻擊鍵"],[/(\d+) Times/g,"$1 次"],
+  [/,?\s*During Hit/g," 命中時"],[/\bPress /g,"輸入 "],[/\bHold /g,"按住 "],[/\(Hold\)/g,"（按住）"],[/\bTap /g,"連按 "],
+  [/\bto Extend\b/g,"延長"],[/\bto Delay\b/g,"延遲"],[/\bto Charge\b/g,"蓄力"],[/\bCancel\b/g,"取消"],[/\bDelay\b/g,"延遲"],[/\bExtend\b/g,"延長"],[/\bto Charge\b/g,"蓄力"],[/\bCharge\b/g,"蓄力"],
+  [/Costs (\d) Bars? of Super Meter/g,"耗 $1 格能量"],[/Uses Meter/g,"耗能量"],[/Super Meter/g,"能量"],
+  [/Must Be Full Screen/g,"須在全畫面距離"],[/Must Kill With Full Kombo/g,"須以完整連段擊殺"],
+  [/Requires /g,"需要 "],[/\bDuring ([^()\[\],]+?)(?=$|[)\],])/g,"$1 期間"],
+  [/\bClose\b/g,"近"],[/\bFar\b/g,"遠"],[/\bAway\b/g,"往後"],[/\bToward\b/g,"往前"],[/But not beside/g,"但不要貼身"],
+  [/\bRelease\b/g,"放開"],[/\(Flight\)/g,"（飛行中）"],[/\(Setup\)/g,"（先佈置）"],[/\(Miss\)/g,"（故意揮空）"],[/While Prone/g,"倒地時"],[/\bx(\d+)\b/g,"×$1"],[/\(While In Air\)/g,"（空中）"]
+];
+const RNG = {Close:"近",Mid:"中",Far:"遠","Very Far":"極遠",Anywhere:"任何",Jump:"一跳",Fullscreen:"全畫面"};
+function rangeLabel(r){
+  const parts = r.split(/([-/])/);
+  if (parts.length === 1) return ({Close:"近身",Mid:"中距離",Far:"遠距離","Very Far":"極遠距離",Anywhere:"任何距離",Jump:"一跳距離",Fullscreen:"全畫面"})[r] || r;
+  return parts.map(p => p === "-" ? "～" : p === "/" ? "／" : (RNG[p] || p)).join("") + "距離";
+}
+function tr(t){ if (!st.zh) return t; for (const [a,b] of TR) t = t.replace(a,b); return t; }
+function key(kind, v){
+  if (kind === "d"){ if (st.mirror && MIR[v]) v = MIR[v]; return `<span class="k d" title="${v}">${DIR[v]}</span>`; }
+  const [g,c] = BTN[v]; return `<span class="k ${c}" title="${BTN_NAME[v]}">${g}</span>`;
+}
+function rin(s){
+  if (!s) return "";
+  const p = s.split(/⟦([db]):(\w+)⟧/);
+  let o = "";
+  for (let i = 0; i < p.length; i += 3){
+    tr(p[i]).split("»").forEach((seg, j) => {
+      if (j) o += `<span class="lk">»</span>`;
+      const t = seg.trim();
+      if (t) o += `<span class="t${/^[()\[\],:：+\-–\s]+$/.test(t) ? " p" : ""}">${esc(t.replace(/\s*:$/, "："))}</span>`;
+    });
+    if (i + 2 < p.length) o += key(p[i+1], p[i+2]);
+  }
+  return o;
+}
+const PACK = {base:"基本角色", dlc:"DLC"};
+const byId = Object.fromEntries(DATA.chars.map(c => [c.id, c]));
+
+const warnHTML = w => w.startsWith("!") ? "⚠ " + rin(w.slice(1)) : (w.startsWith("方向") ? "⚠ " : "⚠ 來源不一致：") + rin(w);
+const HT = {High:["上段","hi"],Mid:["中段","mi"],Low:["下段","lo"],Overhead:["下壓","oh"],Throw:["投技","th"],Unblockable:["不可防","ub"]};
+const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+function fdHTML(fd, dmg){
+  if (!fd) return dmg ? `<div class="fdl"><span class="fn">傷害 ${esc(dmg)}</span></div>` : "";
+  const [lab, cls] = HT[fd.t] || [fd.t, ""];
+  let o = `<span class="ty ${cls}">${lab}</span>`;
+  if (st.fd){
+    if (fd.su) o += `<span class="fn">發生 ${esc(fd.su)}</span>`;
+    if (fd.act) o += `<span class="fn">持續 ${esc(fd.act)}</span>`;
+    if (fd.rec) o += `<span class="fn">後搖 ${esc(fd.rec)}</span>`;
+    if (fd.blk !== undefined && fd.blk !== ""){
+      const b = parseInt(fd.blk, 10);
+      o += `<span class="fn ${b >= 0 ? "pos" : b <= -7 ? "neg" : "mid"}">被擋 ${sgn(b)}</span>`;
+    }
+    if (fd.hit !== undefined && fd.hit !== "") o += `<span class="fn">命中 ${sgn(parseInt(fd.hit, 10))}</span>`;
+    const dm = dmg || (fd.dmg ? +parseFloat(fd.dmg).toFixed(1) + "%" : "");
+    if (dm) o += `<span class="fn">傷害 ${esc(dm)}</span>`;
+    if (fd.bdmg) o += `<span class="fn">擋下傷害 ${+parseFloat(fd.bdmg).toFixed(2)}%</span>`;
+    if (fd.cxl) o += `<span class="cx">取消 ${esc(fd.cxl)}</span>`;
+  }
+  return `<div class="fdl">${o}</div>`;
+}
+let curV = "";
+function rowHTML(it){
+  if (it.h) return `<div class="row hd">${esc(tr(it.h))}</div>`;
+  const nm = it.n ? esc(it.n) : "";
+  const zh = "";
+  const rng = it.r ? `<span class="rng">${rangeLabel(it.r)}${it.rn ? "・" + esc(tr(it.rn)) : ""}</span>` : "";
+  const warn = it.warn ? `<div class="warn">${warnHTML(it.warn)}</div>` : "";
+  if (!it.i && !it.sub) return `<div class="row bh"><div class="mn">${nm}${zh}${rng}</div>${warn}</div>`;
+  const off = it.vr && !curV.startsWith(it.vr);
+  const chips = (it.star ? `<span class="vx">變體專屬</span>` : "") + (it.vr ? `<span class="vx">僅 ${esc(it.vr)}</span>` : "") + (it.dlcn ? `<span class="dn">${esc(it.dlcn.replace(/ DLC$/, ""))}</span>` : "");
+  return `<div class="row${it.sub ? " subr" : ""}${it.ch ? " ch" : ""}${off ? " off" : ""}"><div class="mn">${nm}${chips}</div><div class="inp">${rin(it.i)}${rng}${fdHTML(it.fd, it.dmg)}</div>${warn}${stepsHTML(it.steps)}</div>`;
+}
+function stepsHTML(steps){
+  if (!steps) return "";
+  const li = steps.map((s, k) => `<li><span class="sn">${k + 1}</span><div class="sb">
+      <div class="sk">${rin(s.i)}</div>
+      <div class="sm">${s.n ? `<b>${s.n.includes("⟦") ? rin(s.n) : esc(s.n)}</b>` :`<b class="dim">第 ${k + 1} 段</b>`}${s.k ? `<span class="skind">${esc(s.k)}</span>` : ""}</div>
+      ${s.h ? `<div class="stip">⏱ ${rin(s.h)}</div>` : ""}</div></li>`).join("");
+  return `<details class="bd"><summary>▸ 看拆解（${steps.length} 步）</summary><ol class="steps">${li}</ol></details>`;
+}
+function groupHTML(g){
+  const rows = g.items.map(rowHTML).join("");
+  const bar = g.h ? `<div class="gbar">${esc(g.h)}</div>` : "";
+  if (g.fold) return `<details class="gfold"><summary class="gbar">${esc(g.h)}<span class="cnt">${g.items.filter(x => x.n && !x.sub).length} 項・點開</span></summary><div class="rows">${rows}</div></details>`;
+  return bar + `<div class="rows">${rows}</div>`;
+}
+function curVar(c, vi){
+  const i = vi !== undefined && vi !== "" ? +vi : +localStorage["mk10v_" + c.id];
+  return c.vars[i] ? i : 0;
+}
+function charPage(id, tabId, vi){
+  const c = byId[id];
+  if (!c) return listPage();
+  const v = curVar(c, vi);
+  localStorage["mk10v_" + c.id] = v;
+  curV = c.vars[v].n;
+  const tabs = c.pv[curV];
+  const cur = tabs.find(t => t.id === tabId) || tabs[0];
+  const idx = tabs.indexOf(cur);
+  const prev = tabs[(idx + tabs.length - 1) % tabs.length], next = tabs[(idx + 1) % tabs.length];
+  const bar = `<div class="tabs"><a class="lr" href="#c/${c.id}/${prev.id}/${v}" title="上一頁">L1</a>` +
+    tabs.map(t => `<a class="tb${t === cur ? " on" : ""}" href="#c/${c.id}/${t.id}/${v}">${esc(t.t)}</a>`).join("") +
+    `<a class="lr" href="#c/${c.id}/${next.id}/${v}" title="下一頁">R1</a></div>`;
+  const vbar = `<div class="vbar"><span class="dim">VARIATION</span>` +
+    c.vars.map((x, i) => `<a class="vb${i === v ? " on" : ""}" href="#c/${c.id}/${cur.id}/${i}">${esc(x.n)}</a>`).join("") +
+    `</div><div class="vdesc">${esc(c.vars[v].d || "")}</div>`;
+  const body = cur.groups.map(groupHTML).join("");
+  return `<a class="back" href="#">← 回角色列表</a>
+    <div class="chead"><div class="ctext"><h1>${esc(c.name)}</h1>
+    <div class="sub">${esc(c.title || "")} ${c.pack === "dlc" ? `<span class="tag dlc">DLC</span>` : ""}　<span class="dim">Facing Right（面向右）</span></div>
+    <label class="ownimg">${IMG[c.id] ? "更換圖片" : "＋加入圖片"}<input type="file" accept="image/*" data-ownimg="${c.id}" hidden></label></div>
+    ${IMG[c.id] ? `<div class="cimg"><img src="${IMG[c.id].r}" alt=""></div>` : ""}</div>
+    ${vbar}${bar}<div class="mlist">${body}</div>`;
+}
+const PAD_ART = {
+  left: `<svg viewBox="0 0 170 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g fill="#0d3a85" stroke="#5f8fe0" stroke-width="2" opacity=".85">
+      <path d="M62 120h26v-26h26v26h26v26h-26v26H88v-26H62z" transform="translate(-20 10)"/>
+      <rect x="112" y="18" width="46" height="18" rx="9" transform="rotate(-25 135 27)"/>
+      <rect x="112" y="48" width="46" height="18" rx="9" transform="rotate(-25 135 57)"/>
+    </g>
+    <g fill="#9fc0ff" font-family="'Press Start 2P',monospace" font-size="7" opacity=".9">
+      <text x="116" y="22" transform="rotate(-25 135 27)">START</text><text x="114" y="52" transform="rotate(-25 135 57)">SELECT</text>
+      <text x="72" y="171">MK10</text></g>
+    <g fill="none" stroke="#9fc0ff" stroke-width="2.5" stroke-linecap="round"><path d="M81 138l-6-6 6-6M117 126l6 6-6 6M93 114l6-6 6 6M93 150l6 6 6-6"/></g></svg>`,
+  right: `<svg viewBox="0 0 170 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g fill="#0d3a85" stroke="#5f8fe0" stroke-width="2" opacity=".85">
+      <circle cx="58" cy="150" r="22"/><circle cx="118" cy="122" r="22"/>
+      <rect x="20" y="190" width="130" height="8" rx="4" transform="rotate(-12 85 194)"/><rect x="26" y="204" width="130" height="8" rx="4" transform="rotate(-12 91 208)"/>
+    </g>
+    <circle cx="146" cy="16" r="6" fill="#d8140f"/><text x="120" y="38" font-family="'Press Start 2P',monospace" font-size="6" fill="#9fc0ff">POWER</text>
+    <g font-family="'Press Start 2P',monospace" font-size="12" fill="#9fc0ff" text-anchor="middle"><text x="58" y="156">B</text><text x="118" y="128">A</text></g></svg>`
+};
+function listPage(){
+  const list = DATA.chars;
+  const packs = ["all","base","dlc"];
+  const cur = st.pack;
+  const chips = packs.map(p => `<button class="chip${cur === p ? " on" : ""}" data-pack="${p}">${p === "all" ? "ALL" : p.toUpperCase()} ${list.filter(c => p === "all" || c.pack === p).length}</button>`).join("");
+  const shown = list.filter(c => cur === "all" || c.pack === cur).sort((a, b) => a.name.localeCompare(b.name));
+  const groups = {};
+  shown.forEach(c => { const L = /[A-Z]/.test(c.name[0].toUpperCase()) ? c.name[0].toUpperCase() : "#"; (groups[L] = groups[L] || []).push(c); });
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
+  const az = letters.map(L => `<button data-az="${L}" ${groups[L] ? "" : "disabled"}>${L}</button>`).join("");
+  const body = letters.filter(L => groups[L]).map(L => `<div class="grp" id="az-${L === "#" ? "num" : L}"><div class="lt">${L}</div>` +
+    groups[L].map(c => `<a href="#c/${c.id}">${IMG[c.id] ? `<img class="th" src="${IMG[c.id].m}" alt="">` : ""}<span class="nm">${esc(c.name)}</span>${c.pack === "dlc" ? `<small class="kp1">DLC</small>` : ""}<span class="tt">${esc(c.vars.map(v => v.n).join(" / "))}</span></a>`).join("") + `</div>`).join("");
+  const hero = `<div class="hero">
+    <div class="pad"><div class="art">${PAD_ART.left}</div><h4>Quick Start:</h4><ul>
+      <li><a href="#controls">基本操作表</a></li><li><a href="#c/scorpion">從 Scorpion 開始</a></li><li><a href="#images">匯入圖片</a></li></ul></div>
+    <div class="mid">歡迎來到 <b class="r">MK10 MOVE LIST</b>！<br>收錄 <b>${DATA.chars.length}</b> 位角色、<b>每個變體（Variation）</b>各自的招式表、招式串<b>逐步拆解</b>、上中下段屬性與幀數。按鍵全部換成 <b>PS4 預設</b>。
+      <div class="quick"><a href="#controls">Controls</a></div></div>
+    <div class="pad"><div class="art">${PAD_ART.right}</div><h4>New Updates:</h4><ul>
+      <li>${DATA.meta.version} 首版</li><li>33 位角色全收</li><li>變體分頁</li></ul></div></div>`;
+  return `${hero}<h1>Fighters</h1>
+    <div class="sub">點名字看完整招式表；進去後先選變體。方向以「角色面向右邊」為準。</div>
+    <div class="chips">${chips}</div>
+    <div class="azbar">${az}</div>
+    <div class="alist">${body || `<div class="empty">沒有符合的角色。</div>`}</div>`;
+}
+function controlsPage(){
+  const K = (v) => key(v.length <= 2 && DIR[v] ? "d" : "b", v);
+  const stage = DATA.meta.stage.map(s => `<div class="row"><div class="mn">${esc(s.n)}</div><div class="inp" style="display:block">${s.lines.map(x => esc(tr(x))).join("<br>")}</div></div>`).join("");
+  return `<h1>基本操作表（PS4 預設）</h1>
+  <div class="sub">若你在遊戲「設定」改過按鍵，以遊戲內為準。</div>
+  <h2>按鍵配置</h2>
+  <table class="ct"><tr><th>按鍵</th><th>功能</th><th>英文寫法</th></tr>
+   <tr><td>${K("FP")}</td><td>前拳</td><td>Front Punch、FP、1</td></tr>
+   <tr><td>${K("BP")}</td><td>後拳</td><td>Back Punch、BP、2</td></tr>
+   <tr><td>${K("FK")}</td><td>前踢</td><td>Front Kick、FK、3</td></tr>
+   <tr><td>${K("BK")}</td><td>後踢</td><td>Back Kick、BK、4</td></tr>
+   <tr><td>${K("TH")}</td><td>投技（${K("F")} + ${K("TH")} ＝向前投）</td><td>Throw、TH</td></tr>
+   <tr><td>${K("SI")}</td><td>場景互動（Stage Interact）</td><td>Interact、SI</td></tr>
+   <tr><td>${K("FS")}</td><td>Flip Stance（X-Ray 要同時按 ${K("FS")} + ${K("BL")}）</td><td>Flip Stance、FS</td></tr>
+   <tr><td>${K("BL")}</td><td>防禦；出必殺技時一起按＝強化</td><td>Block、BL、Enhance</td></tr>
+   <tr><td><span class="k sh">OPTIONS</span></td><td>暫停／遊戲內招式表</td><td>Pause、Start</td></tr>
+  </table>
+  <h2>方向與移動</h2>
+  <div class="box">
+   <p>本站所有招式都以<b>角色面向右邊</b>來寫：${K("F")} 是往對手方向、${K("B")} 是遠離對手。角色在右邊、面向左時，請勾選右上角「面向左」，${K("F")} ${K("B")} 會自動對調。</p>
+  </div>
+  <table class="ct"><tr><th>輸入</th><th>動作</th></tr>
+   <tr><td>${K("F")}, ${K("F")}</td><td>向前衝刺（Dash）</td></tr>
+   <tr><td>${K("B")}, ${K("B")}</td><td>向後撤步</td></tr>
+   <tr><td>衝刺 + ${K("BL")}</td><td>跑步（Run，MKKomplete 寫法 Dash + ${K("BL")}）</td></tr>
+   <tr><td>${K("U")} ／ ${K("UF")} ／ ${K("UB")}</td><td>原地跳／前跳／後跳</td></tr>
+   <tr><td>${K("D")}</td><td>蹲下</td></tr>
+   <tr><td>${K("D")} + ${K("BP")}</td><td>上勾拳（Uppercut）</td></tr>
+   <tr><td>${K("B")} + ${K("BK")}</td><td>掃腿（Sweep）</td></tr>
+  </table>
+  <h2>防禦</h2>
+  <table class="ct"><tr><th>輸入</th><th>說明</th></tr>
+   <tr><td>按住 ${K("BL")}</td><td>站立防禦：擋上段（High）、中段（Mid）、下壓技（Overhead）。擋不住下段（Low）。</td></tr>
+   <tr><td>${K("D")} + 按住 ${K("BL")}</td><td>蹲下防禦：擋中段、下段。擋不住下壓技。上段攻擊蹲下就能閃過。</td></tr>
+   <tr><td>投技</td><td>防禦擋不住。被抓時：向後投（${K("TH")}）按 ${K("FP")} 或 ${K("FK")} 破解；向前投（${K("F")} + ${K("TH")}）按 ${K("BP")} 或 ${K("BK")} 破解（出自 MKKomplete）。</td></tr>
+  </table>
+  <h2>能量條與體力條</h2>
+  <div class="box">
+   <p><b>能量條（Super Meter）共 3 格。</b>1 格：強化必殺技（必殺技 + ${K("BL")}）；2 格：Breaker（被連段時 ${K("F")} + ${K("BL")}）；3 格：X-Ray（${K("FS")} + ${K("BL")}）。</p>
+   <p><b>體力條（Stamina）</b>在血條下方：跑步、後撤、Breaker、場景互動等會消耗；Breaker 要同時有 2 格能量與足夠的體力條。</p>
+   <p class="sub">格數與用途整理自遊戲攻略（GamePressure／TrueAchievements 的系統說明）；體力條的確切消耗量我沒有查到一致的資料。</p>
+  </div>
+  <h2>變體（Variation）</h2>
+  <div class="box">
+   <p>每位角色開賽前要選 <b>3 個變體</b>之一（Triborg 為 4 個）。變體會讓角色多出<b>專屬招式</b>、替換部分普通技或招式串，所以本站每位角色頁頂端都有變體切換，選了之後只會顯示該變體可用的招式；標「變體專屬」的列就是該變體才有。</p>
+  </div>
+  <h2>終結技（Finisher）</h2>
+  <div class="box">
+   <p>對手出現「<b>FINISH HIM／FINISH HER</b>」時，站在指定距離輸入指令：
+    <span class="rng">近身</span> 貼著對手　<span class="rng">中距離</span> 約一個跳躍的距離　<span class="rng">遠距離</span> 約兩到三個跳躍　<span class="rng">任何距離</span> 隨便都可以</p>
+   <p><b>Fatality</b>：每位角色 2 個（部分有 DLC 的第 3 個）。　<b>Stage Fatality</b>：在特定場景、站在指定位置輸入。<br>
+   <b>Brutality</b>：不是在 FINISH HIM 時輸入，而是<b>用指定的招式打出最後一擊</b>並滿足條件（例如血量、變體、命中時按住某方向），角色頁 FINISHERS 分頁下方點開才展開。<b>Hidden Brutality</b> 是條件更特殊的隱藏版本。</p>
+  </div>
+  <h2>場景 Brutality（Stage Brutality）</h2>
+  <details class="sec"><summary><span>${DATA.meta.stage.length} 個場景 Brutality</span></summary><div class="rows">${stage}</div></details>
+  <h2>招式屬性與幀數怎麼看</h2>
+  <table class="ct"><tr><th>標示</th><th>意思</th></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="ty hi">上段</span></span></td><td>站著防禦可以擋，蹲下會閃過。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="ty mi">中段</span></span></td><td>站著或蹲著防禦都可以擋，蹲下不會閃過。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="ty lo">下段</span></span></td><td>一定要<b>蹲著</b>防禦。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="ty oh">下壓</span></span></td><td>Overhead，一定要<b>站著</b>防禦。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="ty th">投技</span><span class="ty ub">不可防</span></span></td><td>防禦擋不住。</td></tr>
+   <tr><td>發生 9</td><td>START-UP：按下後第 9 幀打到對手。數字越小越快，60 幀＝1 秒。</td></tr>
+   <tr><td>持續 2／後搖 10</td><td>ACTIVE：攻擊判定持續幾幀；RECOVERY：出完招後要多少幀才能動。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="pos">被擋 +2</span><span class="mid">被擋 −3</span><span class="neg">被擋 −8</span></span></td><td>被對手擋下後，自己比對手早（＋）或晚（−）幾幀能動。綠色＝自己有利；黃色＝稍微不利；紅色＝−7 以下，容易被確定反擊。</td></tr>
+   <tr><td>命中 +11</td><td>HIT ADV：打中對手後的有利／不利幀。</td></tr>
+   <tr><td>擋下傷害 0.4%</td><td>BLOCK DAMAGE：被防禦時對手仍會扣的血量。</td></tr>
+   <tr><td>傷害 3%</td><td>DAMAGE：打中時扣的血量百分比（遊戲內招式表也用 %）。</td></tr>
+   <tr><td><span class="fdl" style="display:inline-flex;margin:0"><span class="cx">取消 +16</span></span></td><td>遊戲內招式表的「CANCEL」欄位（本站數字與遊戲內一致，已用 Leatherface 截圖核對）。表示這招可以被取消；數字的確切定義我沒有查到。</td></tr>
+  </table>
+  <div class="box sub">屬性與幀數整理自 Altar of Gaming，對應到本站 ${DATA.meta.fd_count.toLocaleString()} 個招式。MKX 的各個變體在來源裡沒有分開列幀數，所以同名招式在不同變體顯示同一組數字，可能有些變體專屬的差異沒有反映。</div>
+  <h2>招式表符號說明</h2>
+  <table class="ct"><tr><th>寫法</th><th>意思</th></tr>
+   <tr><td>${K("D")}, ${K("F")}, ${K("FP")}</td><td>依序輸入（逗號＝接著按）</td></tr>
+   <tr><td>${K("D")} + ${K("BP")}</td><td>同時按（按住 ${K("D")} 再按 ${K("BP")}）</td></tr>
+   <tr><td>↳ 縮排的列</td><td>上一招的追加、變化、取消方式，或該招式串的接續</td></tr>
+   <tr><td><span class="vx" style="margin:0">變體專屬</span></td><td>只有目前選的變體才有（來源以 * 標示）</td></tr>
+  </table>`;
+}
+/* ---- v9: "my images" — stored only on this device (IndexedDB), never uploaded ---- */
+const IMG = {};
+let imgMsg = "";
+const idb = {
+  open(){
+    return new Promise((ok, no) => {
+      const q = indexedDB.open("mk10img", 1);
+      q.onupgradeneeded = () => q.result.createObjectStore("img");
+      q.onsuccess = () => ok(q.result);
+      q.onerror = () => no(q.error);
+    });
+  },
+  async all(){
+    const db = await this.open();
+    return new Promise((ok, no) => {
+      const out = {}, cur = db.transaction("img").objectStore("img").openCursor();
+      cur.onsuccess = () => { const c = cur.result; if (c){ out[c.key] = c.value; c.continue(); } else ok(out); };
+      cur.onerror = () => no(cur.error);
+    });
+  },
+  async write(fn){
+    const db = await this.open();
+    return new Promise((ok, no) => {
+      const t = db.transaction("img", "readwrite");
+      fn(t.objectStore("img"));
+      t.oncomplete = () => ok();
+      t.onerror = () => no(t.error);
+    });
+  }
+};
+const imgCount = () => Object.keys(IMG).filter(k => byId[k]).length;
+const isApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+async function loadImages(){
+  try { Object.assign(IMG, await idb.all()); } catch (e) { /* private mode or blocked storage */ }
+  render();
+}
+function readFile(file, asText){
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); asText ? r.readAsText(file) : r.readAsDataURL(file); });
+}
+function loadImg(src){ return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
+function toData(im, w, h, sx = 0, sy = 0, sw = im.width, sh = im.height){
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  const webp = cv.toDataURL("image/webp", 0.82);
+  return webp.startsWith("data:image/webp") ? webp : cv.toDataURL("image/png");
+}
+async function setOwnImage(id, file){
+  const im = await loadImg(await readFile(file));
+  const k = Math.min(1, 600 / Math.max(im.width, im.height));
+  const r = toData(im, Math.round(im.width * k), Math.round(im.height * k));
+  const side = Math.min(im.width, im.height);           // square thumbnail from the top-centre
+  const m = toData(im, 120, 120, (im.width - side) / 2, 0, side, side);
+  IMG[id] = {r, m};
+  await idb.write(s => s.put(IMG[id], id));
+  render();
+}
+async function importPack(file){
+  const msg = $("#imgmsg");
+  try {
+    msg.textContent = "匯入中…";
+    const pack = JSON.parse(await readFile(file, true));
+    if (pack.format !== "mk10-imgpack" || !pack.images) throw new Error("這不是 MK10 圖片包檔案");
+    const known = Object.entries(pack.images).filter(([k, v]) => byId[k] && v && v.r);
+    await idb.write(s => known.forEach(([k, v]) => s.put(v, k)));
+    known.forEach(([k, v]) => IMG[k] = v);
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    imgMsg = `✔ 匯入完成：${known.length} 位角色有圖片了。`;
+    msg.textContent = imgMsg;
+    setTimeout(render, 900);
+  } catch (e) { msg.textContent = "匯入失敗：" + (e.message || e); }
+}
+function exportPack(){
+  const images = Object.fromEntries(Object.entries(IMG).filter(([k]) => byId[k]));
+  const blob = new Blob([JSON.stringify({format: "mk10-imgpack", version: 1, created: new Date().toISOString().slice(0, 10), count: Object.keys(images).length, images})], {type: "application/octet-stream"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "MK10圖片備份.mk10img";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function clearImages(){
+  if (!confirm("確定要清除這支手機上所有角色圖片嗎？")) return;
+  await idb.write(s => s.clear());
+  Object.keys(IMG).forEach(k => delete IMG[k]);
+  render();
+}
+function imagesPage(){
+  const n = imgCount(), total = DATA.chars.length;
+  return `<h1>Images</h1>
+    <div class="sub">角色圖片只存在<b>這支手機</b>裡，不會上傳，別人打開網站也看不到。</div>
+    <div class="box">
+      <p>目前有圖片：<b>${n}</b> / ${total} 位角色${isApp() ? "（主畫面 App）" : "（瀏覽器）"}</p>
+      ${isApp() ? "" : `<p class="warnline">⚠ 你現在是用瀏覽器開的。iPhone 的「主畫面 App」和 Safari 圖片是<b>分開存</b>的：請先把網站加入主畫面，<b>再從主畫面的 App 打開這頁</b>匯入。</p>`}
+      <div class="imgbtns">
+        <label class="ibtn">匯入圖片包<input type="file" id="impf" hidden></label>
+        <button class="ibtn" id="expb" ${n ? "" : "disabled"}>匯出備份</button>
+        <button class="ibtn dim2" id="clrb" ${n ? "" : "disabled"}>清除圖片</button>
+      </div>
+      <p id="imgmsg" class="okmsg">${esc(imgMsg)}</p>
+    </div>
+    <h2>怎麼匯入</h2>
+    <div class="box"><p>1. Safari 打開網站 → 分享 → <b>加入主畫面</b>。<br>2. 把圖片包檔案（.mk10img）存到 iPhone 的「檔案」App（例如從 OneDrive App 下載）。<br>3. <b>從主畫面的 App</b> 打開 → 上方 <b>IMAGES</b> → 匯入圖片包 → 選那個檔案。</p>
+    <p>單一角色也可以到角色頁按「更換圖片」，從相簿選自己的截圖。換手機前先「匯出備份」。</p></div>`;
+}
+function bindImages(){
+  const f = $("#impf"); if (f) f.onchange = () => f.files[0] && importPack(f.files[0]);
+  const e = $("#expb"); if (e) e.onclick = exportPack;
+  const c = $("#clrb"); if (c) c.onclick = clearImages;
+  document.querySelectorAll("[data-ownimg]").forEach(inp => inp.onchange = () => inp.files[0] && setOwnImage(inp.dataset.ownimg, inp.files[0]));
+}
+
+function searchPage(q){
+  const ql = q.toLowerCase();
+  const hitsC = DATA.chars.filter(c => c.name.toLowerCase().includes(ql));
+  let out = [], n = 0;
+  const seen = new Set();
+  for (const c of DATA.chars){
+    c.vars.forEach((V, vi) => {
+      curV = V.n;
+      for (const t of c.pv[V.n]) for (const g of t.groups) for (const it of g.items){
+        if (!it.n || !it.n.toLowerCase().includes(ql)) continue;
+        const sk = c.id + "|" + t.id + "|" + it.n + "|" + it.i;
+        if (seen.has(sk) || n++ >= 300) continue;
+        seen.add(sk);
+        out.push(`<div class="row"><div class="mn"><span class="res-c">${esc(c.name)}・${esc(V.n)}・${esc(g.h || t.t)}</span><br><a href="#c/${c.id}/${t.id}/${vi}">${esc(it.n)}</a></div><div class="inp">${rin(it.i)}${it.r ? `<span class="rng">${rangeLabel(it.r)}</span>` : ""}</div></div>`);
+      }
+    });
+  }
+  return `<h1>搜尋：「${esc(q)}」</h1>
+    ${hitsC.length ? `<div class="alist" style="margin:10px 0">${hitsC.map(c => `<a href="#c/${c.id}">${IMG[c.id] ? `<img class="th" src="${IMG[c.id].m}" alt="">` : ""}<span class="nm">${esc(c.name)}</span><span class="tt">${esc(c.vars.map(v => v.n).join(" / "))}</span></a>`).join("")}</div>` : ""}
+    <div class="sub">招式 ${out.length} 筆${n > 300 ? "（只顯示前 300 筆）" : ""}</div>
+    ${out.length ? `<div class="mlist"><div class="rows">${out.join("")}</div></div>` : `<div class="empty">找不到符合的招式。</div>`}`;
+}
+let lastView = "", lastWho = "";
+function render(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const q = $("#q").value.trim();
+  let view, html;
+  if (q.length >= 2){ view = "search"; html = searchPage(q); }
+  else if (h.startsWith("c/")){ view = "char"; html = charPage(h.split("/")[1], h.split("/")[2], h.split("/")[3]); }
+  else if (h === "controls"){ view = "controls"; const m = st.mirror; st.mirror = false; html = controlsPage(); st.mirror = m; }
+  else if (h === "images"){ view = "images"; html = imagesPage(); }
+  else { view = "list"; html = listPage(); }
+  $("#app").innerHTML = html;
+  bindImages();
+  document.querySelectorAll("nav a[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === view || (view === "char" && a.dataset.v === "list")));
+  document.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => { st.pack = b.dataset.pack; render(); });
+  document.querySelectorAll("[data-az]").forEach(b => b.onclick = () => { const el = document.getElementById("az-" + (b.dataset.az === "#" ? "num" : b.dataset.az)); if (el) el.scrollIntoView({behavior: "smooth"}); });
+  const who = h.split("/").slice(0, 2).join("/") + "/" + (h.split("/")[3] || "");
+  if (view === "char" && who === lastWho && h.startsWith("c/")){
+    const tb = document.querySelector(".tabs");
+    if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView();
+  } else if (view !== lastView || view === "char") scrollTo({top:0});
+  lastView = view; lastWho = who;
+}
+function setHdr(){ document.documentElement.style.setProperty("--hdr", $("header").offsetHeight + "px"); }
+addEventListener("hashchange", () => { $("#q").value = ""; render(); });
+addEventListener("resize", setHdr);
+$("#q").addEventListener("input", render);
+$("#mirror").onchange = e => { st.mirror = e.target.checked; localStorage.mk10mirror = st.mirror ? "1" : "0"; render(); };
+$("#zhnote").onchange = e => { st.zh = e.target.checked; localStorage.mk10zh = st.zh ? "1" : "0"; render(); };
+$("#fdon").onchange = e => { st.fd = e.target.checked; localStorage.mk10fd = st.fd ? "1" : "0"; render(); };
+$("#foot").innerHTML = `資料整理自 <a href="https://icemantraveler.github.io/mkksg/mk10/default_ps.htm" target="_blank" rel="noopener">MKKomplete</a>（MKX PS4 招式表、招式串、Fatality／Brutality；${DATA.meta.built} 取得）。招式屬性與幀數整理自 <a href="https://altarofgaming.com/character/scorpion/mortal-kombat-x/moves/" target="_blank" rel="noopener">Altar of Gaming</a>（${DATA.meta.built} 取得）。招式名稱保留遊戲英文名。非官方整理，Mortal Kombat 為 Warner Bros. 商標。版本 ${DATA.meta.version}（${DATA.meta.built}）。`;
+$("#upd").textContent = "Nov. 27, 2026"; $("#ver").textContent = "· " + DATA.meta.version;
+setHdr(); render(); loadImages();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

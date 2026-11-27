@@ -1,0 +1,6 @@
+_raw/
+_shots/
+_ref/
+*.mk10img
+*.mk1img
+dist/MK10招式表_v*.html
