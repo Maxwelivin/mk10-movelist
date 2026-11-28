@@ -390,6 +390,11 @@ body.simple .row.off{opacity:.4}
 body.simple table.ct td,body.simple table.ct th{border-top:1px solid #222;padding:6px 8px 6px 0}
 body.simple footer{background:none;border-top:1px solid #333}
 @media (max-width:700px){body.simple header nav{display:flex;grid-template-columns:none}body.simple header nav a{font-size:14px;padding:4px 0}body.simple .tabs{flex-wrap:wrap}body.simple .tabs a.tb{flex:none;border:0;padding:7px 14px 7px 0}}
+/* ===== v6: bigger character picture (full width under the name) ===== */
+.chead{flex-direction:column;align-items:stretch;gap:4px}
+.cimg{width:100%;max-width:560px;height:auto;max-height:340px;margin:4px auto 0;border-bottom:0;background:none}
+.cimg img{width:100%;height:auto;max-height:340px;object-fit:contain}
+@media (max-width:700px){.cimg{width:100%;height:auto}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

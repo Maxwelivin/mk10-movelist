@@ -26,12 +26,12 @@ for f in sorted(IMG.glob("loadscreen__*.png")):
     slug = f.stem.split("__", 1)[1]
     cid = ID.get(slug, slug)
     r = Image.open(f).convert("RGBA")
-    r.thumbnail((640, 640), Image.LANCZOS)
+    r.thumbnail((1000, 1000), Image.LANCZOS)
     m = Image.open(IMG / f"mugshots__{slug}.png").convert("RGBA")
     m.thumbnail((120, 120), Image.LANCZOS)
     images[cid] = {"r": webp(r, 78), "m": webp(m, 82)}
 
-pack = {"format": "mk10-imgpack", "version": 1, "created": "2026-11-28", "count": len(images), "images": images}
+pack = {"format": "mk10-imgpack", "version": 2, "created": "2026-11-28", "count": len(images), "images": images}
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(pack, separators=(",", ":")), encoding="utf-8")
 print(f"{len(images)} characters -> {OUT} ({OUT.stat().st_size / 1e6:.1f} MB)")
