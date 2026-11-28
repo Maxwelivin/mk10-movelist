@@ -9,8 +9,8 @@ from pathlib import Path
 
 SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
-VERSION = "v4"
-BUILT = "2026-11-27"
+VERSION = "v5"
+BUILT = "2026-11-28"
 data = json.loads((SRC / "data.json").read_text(encoding="utf-8"))
 frames = json.loads((SRC / "frames.json").read_text(encoding="utf-8"))
 

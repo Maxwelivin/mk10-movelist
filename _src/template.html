@@ -325,6 +325,71 @@ footer{border-top:1px solid #3a2226}
 .row.off{opacity:.45}
 .vx,.dn{display:inline-block;font:700 11px var(--sc);padding:1px 7px;border:1px solid #6a2e2a;color:#d4877c;margin-left:6px;background:#1a1216}
 .dn{border-color:#2c527a;color:#9fd3ff;background:#18273a}
+
+/* ===== v5: simple mode (body.simple) — plain black, one line per move, like MKKomplete ===== */
+body.simple{background:#000;font:16px/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",Calibri,sans-serif;color:#d8d8d8}
+body.simple .page{max-width:860px;border:0;box-shadow:none;background:#000;margin:0 auto}
+body.simple header{padding:8px 12px 0}
+body.simple .banner,body.simple .status,body.simple .hero,body.simple .azbar,body.simple .cimg,body.simple .ownimg{display:none}
+body.simple .bar{padding:4px 0 0}
+body.simple header nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+body.simple header nav a{font:700 14px var(--sc);letter-spacing:0;color:#9a9a9a;background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;text-align:left}
+body.simple header nav a.on{color:#fff;background:none;border-bottom-color:#888}
+body.simple .search input{background:#000;border:1px solid #444;border-radius:0}
+body.simple main{padding:8px 12px}
+body.simple h1{font:700 22px var(--sc);font-variant:normal;color:#fff;text-shadow:none;margin:8px 0 2px}
+body.simple h2{font:700 17px var(--sc);font-variant:normal;color:#fff;background:none;border:0;border-bottom:1px solid #333;padding:14px 0 3px;text-shadow:none;text-decoration:underline}
+body.simple .sub,body.simple .dim{color:#9a9a9a}
+body.simple .tag{border:0;background:none;color:#9a9a9a;padding:0}
+body.simple .chip{font:700 13px var(--sc);border:0;border-bottom:2px solid transparent;background:none;color:#9a9a9a;padding:3px 6px;letter-spacing:0}
+body.simple .chip.on{color:#fff;border-bottom-color:#888;background:none}
+body.simple .alist{padding:4px 0 0 0}
+body.simple .alist .lt{font:700 15px var(--sc);color:#888;border-bottom:1px solid #333}
+body.simple .alist a{font:700 17px/1.5 var(--sc);font-variant:normal;text-shadow:none}
+body.simple .alist a .nm{text-decoration:underline}
+body.simple .alist a small{border:0;color:#9a9a9a;font:400 12px var(--sc)}
+body.simple .alist a .th{width:28px;height:28px}
+body.simple .vbar{gap:4px 14px;margin:10px 0 2px}
+body.simple .vbar a.vb{background:none;border:0;border-bottom:2px solid transparent;padding:3px 0;color:#9a9a9a;font-size:15px}
+body.simple .vbar a.vb.on{color:#fff;border-bottom-color:#888;background:none}
+body.simple .vdesc{color:#9a9a9a}
+body.simple .tabs{position:static;background:none;border:0;margin:10px 0 0;flex-wrap:wrap;overflow:visible;border-top:1px solid #333}
+body.simple .tabs a.lr{display:none}
+body.simple .tabs a.tb{flex:none;padding:7px 14px 7px 0;font:700 14px var(--sc);letter-spacing:0;color:#9a9a9a;border:0;background:none}
+body.simple .tabs a.tb.on{color:#fff;background:none;text-decoration:underline}
+body.simple .mlist,body.simple details.sec,body.simple table.ct,body.simple .box,body.simple .guide{background:none;border:0;box-shadow:none;padding:0}
+body.simple .gbar{background:none;color:#fff;font:700 16px var(--sc);font-variant:normal;letter-spacing:0;text-decoration:underline;border-top:1px solid #333;padding:12px 0 4px;margin:10px 0 0}
+body.simple .gfold summary .cnt{text-decoration:none}
+body.simple .rows{padding:0}
+body.simple .row,body.simple .row.subr,body.simple .row.hd{display:block;background:none;border:0;padding:3px 0}
+body.simple .row.subr{padding-left:22px}
+body.simple .row.hd{color:#fff;font-weight:700}
+body.simple .row.ch{padding-left:22px}
+body.simple .row.ch::before{display:none}
+body.simple .row.ch .mn::before{content:"└ ";color:#777;font-weight:400}
+body.simple .mn{display:inline;font-weight:400;color:#e8e8e8}
+body.simple .mn::after{content:": ";color:#9a9a9a}
+body.simple .row.bh .mn::after{content:""}
+body.simple .inp{display:inline}
+body.simple .inp .k{height:22px;min-width:22px;font-size:14px;margin:0 1px;background:none;border:0;box-shadow:none;vertical-align:middle}
+body.simple .inp .k svg{width:16px;height:16px}
+body.simple .inp .k.d{font-size:17px;color:#fff;background:none}
+body.simple .inp .k.sh{border:1px solid #555;border-radius:999px;font-size:11px;background:none}
+body.simple .inp .t{color:#9a9a9a}
+body.simple .rng,body.simple .vx,body.simple .dn{background:none;border:0;color:#9a9a9a;padding:0;margin-left:6px;font:400 12.5px var(--sc)}
+body.simple .vx::before,body.simple .dn::before{content:"["}
+body.simple .vx::after,body.simple .dn::after{content:"]"}
+body.simple .fdl{display:block;margin:0 0 2px;gap:0}
+body.simple .fdl span{display:inline;white-space:nowrap;line-height:1.5;background:none;border:0;padding:0;border-radius:0;font:400 12.5px var(--sc);color:#8a8a8a}
+body.simple .fdl span+span::before{content:"・";color:#555}
+body.simple .fdl .ty{font-weight:700}
+body.simple .ty.hi{color:#7ea8ff}body.simple .ty.mi{color:#e8c66a}body.simple .ty.lo{color:#ff8a8a}body.simple .ty.oh{color:#c9a0ff}body.simple .ty.th{color:#6fd3b0}body.simple .ty.ub{color:#ccc}
+body.simple .fdl .cx{color:#9fd3ff;border:0}
+body.simple .warn{background:none;border:0;padding:0;color:#e6b85a;display:block}
+body.simple .row.off{opacity:.4}
+body.simple table.ct td,body.simple table.ct th{border-top:1px solid #222;padding:6px 8px 6px 0}
+body.simple footer{background:none;border-top:1px solid #333}
+@media (max-width:700px){body.simple header nav{display:flex;grid-template-columns:none}body.simple header nav a{font-size:14px;padding:4px 0}body.simple .tabs{flex-wrap:wrap}body.simple .tabs a.tb{flex:none;border:0;padding:7px 14px 7px 0}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,6 +452,7 @@ footer{border-top:1px solid #3a2226}
       <label title="角色在右邊、面向左時，把 ← → 對調顯示"><input type="checkbox" id="mirror">面向左</label>
       <label title="把 Enhance、Hold 等說明翻成中文"><input type="checkbox" id="zhnote" checked>說明中文</label>
       <label title="顯示發生幀、被擋後有利/不利、傷害"><input type="checkbox" id="fdon" checked>幀數</label>
+      <label title="純黑底、一行一招的簡約版面（像 MKKomplete）"><input type="checkbox" id="simple">簡約</label>
     </div>
   </div>
   <div class="status">Database Updated: <b id="upd"></b> <span id="ver"></span></div>
@@ -398,8 +464,8 @@ footer{border-top:1px solid #3a2226}
 const DATA = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const st = {mirror: localStorage.mk10mirror === "1", zh: localStorage.mk10zh !== "0", fd: localStorage.mk10fd !== "0", pack: "all"};
-$("#mirror").checked = st.mirror; $("#zhnote").checked = st.zh; $("#fdon").checked = st.fd;
+const st = {mirror: localStorage.mk10mirror === "1", zh: localStorage.mk10zh !== "0", fd: localStorage.mk10fd !== "0", simple: localStorage.mk10simple === "1", pack: "all"};
+$("#mirror").checked = st.mirror; $("#zhnote").checked = st.zh; $("#fdon").checked = st.fd; $("#simple").checked = st.simple; document.body.classList.toggle("simple", st.simple);
 
 const SV = b => `<svg viewBox="0 0 20 20" aria-hidden="true">${b}</svg>`;
 const BTN = {
@@ -812,6 +878,7 @@ addEventListener("resize", setHdr);
 $("#q").addEventListener("input", render);
 $("#mirror").onchange = e => { st.mirror = e.target.checked; localStorage.mk10mirror = st.mirror ? "1" : "0"; render(); };
 $("#zhnote").onchange = e => { st.zh = e.target.checked; localStorage.mk10zh = st.zh ? "1" : "0"; render(); };
+$("#simple").onchange = e => { st.simple = e.target.checked; localStorage.mk10simple = st.simple ? "1" : "0"; document.body.classList.toggle("simple", st.simple); setHdr(); };
 $("#fdon").onchange = e => { st.fd = e.target.checked; localStorage.mk10fd = st.fd ? "1" : "0"; render(); };
 $("#foot").innerHTML = `資料整理自 <a href="https://icemantraveler.github.io/mkksg/mk10/default_ps.htm" target="_blank" rel="noopener">MKKomplete</a>（MKX PS4 招式表、招式串、Fatality／Brutality；${DATA.meta.built} 取得）。招式屬性與幀數整理自 <a href="https://altarofgaming.com/character/scorpion/mortal-kombat-x/moves/" target="_blank" rel="noopener">Altar of Gaming</a>（${DATA.meta.built} 取得）。招式名稱保留遊戲英文名。非官方整理，Mortal Kombat 為 Warner Bros. 商標。版本 ${DATA.meta.version}（${DATA.meta.built}）。`;
 $("#upd").textContent = "Nov. 27, 2026"; $("#ver").textContent = "· " + DATA.meta.version;

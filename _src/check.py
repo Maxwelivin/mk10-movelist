@@ -27,6 +27,8 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errors.append(f"{label} pageerror {e}"))
         pg.on("console", lambda m: m.type == "error" and errors.append(f"{label} console {m.text}"))
         pg.goto(url)
+        pg.evaluate("localStorage.mk10simple = '0'")
+        pg.reload()
         pages = pg.evaluate("DATA.chars.flatMap(c => c.vars.flatMap((v, i) => ['basic','special','finish'].map(t => 'c/' + c.id + '/' + t + '/' + i)))")
         for view in pages:
             pg.evaluate(f"location.hash = '{view}'")
@@ -46,6 +48,20 @@ with sync_playwright() as p:
             if label != "small" or view in ("", "c/scorpion/basic/1", "controls"):
                 name = (view or "list").replace("/", "_")
                 pg.screenshot(path=str(shots / f"{label}_{name}.png"), full_page=False)
+        pg.evaluate("localStorage.mk10simple = '1'")
+        pg.reload()
+        for view in ["", "controls", "images"] + pages[::17]:
+            pg.evaluate(f"location.hash = '{view}'")
+            pg.wait_for_timeout(40)
+            ov, bad = pg.evaluate(OVERFLOW_JS)
+            if ov > 0 or bad:
+                errors.append(f"{label} SIMPLE {view}: overflow {ov}px {bad}")
+        for view in ["", "c/scorpion/basic/1", "c/scorpion/special/0", "c/scorpion/finish/1", "controls"]:
+            pg.evaluate(f"location.hash = '{view}'")
+            pg.wait_for_timeout(80)
+            pg.screenshot(path=str(shots / f"{label}_simple_{(view or 'list').replace('/', '_')}.png"))
+        pg.evaluate("localStorage.mk10simple = '0'")
+        pg.reload()
         pg.evaluate("location.hash = ''")
         pg.fill("#q", "toasty")
         pg.wait_for_timeout(80)
